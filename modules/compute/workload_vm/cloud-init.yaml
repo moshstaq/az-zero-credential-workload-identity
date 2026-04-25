@@ -1,0 +1,24 @@
+#cloud-config
+
+packages:
+  - azure-cli
+
+write_files:
+  - path: /home/azureadmin/validate.sh
+    permissions: "0755"
+    content: |
+      #!/bin/bash
+      set -e
+
+      echo "==> Logging in with managed identity..."
+      az login --identity --client-id ${managed_identity_client_id} --output none
+
+      echo "==> Retrieving secret from Key Vault..."
+      SECRET=$(az keyvault secret show \
+        --vault-name $(echo "${key_vault_uri}" | sed 's|https://||' | sed 's|.vault.azure.net/||') \
+        --name "test-secret" \
+        --query value \
+        -o tsv)
+
+      echo "==> Secret value: $SECRET"
+      echo "==> Validation complete."
