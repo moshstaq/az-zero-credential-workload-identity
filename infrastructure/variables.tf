@@ -38,11 +38,6 @@ variable "admin_username" {
   default     = "azureadmin"
 }
 
-variable "admin_ssh_public_key" {
-  description = "SSH public key for VM authentication — no passwords"
-  type        = string
-
-}
 
 variable "tags" {
   description = "Tags to be applied to all resources"
